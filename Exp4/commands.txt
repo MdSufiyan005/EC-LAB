@@ -1,0 +1,42 @@
+Important Docker Commands for running the files.
+
+1. Build the Docker Image
+docker build -t cpu-load-app .
+
+
+2. Run Without Resource Limits (Baseline)
+docker run -d --name baseline-test cpu-load-app
+
+
+3. Monitor System Behavior
+
+Check container resource usage:
+docker stats baseline-test
+
+Check CPU usage (system-wide):
+htop
+
+Check device temperature (Raspberry Pi):
+vcgencmd measure_temp
+
+----------------------------------------
+
+4. Apply Resource Constraints (Isolation)
+
+Stop and remove baseline container:
+docker kill baseline-test
+docker rm baseline-test
+
+Run container with limits:
+docker run -d \
+  --name constrained-test \
+  --cpus="1.0" \
+  --memory="512m" \
+  cpu-load-app
+
+
+5. Monitor Constrained Behavior
+
+docker stats constrained-test
+htop
+vcgencmd measure_temp

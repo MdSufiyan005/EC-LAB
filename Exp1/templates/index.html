@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIT ADT Weather Dashboard</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f4f4f9;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .location {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .label {
+            display: block;
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        .btn {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Live Weather Monitor</h2>
+
+        <div class="location">📍 {{ place }}</div>
+
+        <div class="data-row">
+            <div>
+                <span class="value">{{ temp }}°C</span>
+                <span class="label">Temperature</span>
+            </div>
+
+            <div>
+                <span class="value">{{ hum }}%</span>
+                <span class="label">Humidity</span>
+            </div>
+        </div>
+
+        <a href="/" class="btn">Refresh Data</a>
+    </div>
+</body>
+</html>

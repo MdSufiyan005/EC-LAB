@@ -1,0 +1,9 @@
+adafruit-circuit
+python-dht
+flask 
+requests
+blynk-library-python 
+adafruit-circuitpython-dht
+fastapi
+uvicorn
+pydantic
